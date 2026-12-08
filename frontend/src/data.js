@@ -371,12 +371,8 @@ export const contactDetails = [
   { icon: MapPin, title: 'Location', lines: ['Nairobi, Kenya'] },
 ];
 
-export const socialLinks = [
-  { icon: Facebook, label: 'Facebook', color: 'bg-blue-600' },
-  { icon: Instagram, label: 'Instagram', color: 'bg-pink-500' },
-  { icon: Twitter, label: 'X', color: 'bg-slate-900' },
-  { icon: Linkedin, label: 'LinkedIn', color: 'bg-blue-700' },
-];
+// Add verified profile URLs before displaying social links.
+export const socialLinks = [];
 
 export const icons = {
   menu: Menu,
