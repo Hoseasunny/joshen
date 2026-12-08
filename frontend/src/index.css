@@ -741,3 +741,80 @@ textarea {
 #testimonials .text-skyBlue\/90 {
   color: #b9d1e3 !important;
 }
+
+
+/* JOSHEM logo-matched palette: vivid blue, fresh green and clean sky accents. */
+:root {
+  --brand-blue: #0757c8;
+  --brand-green: #3e9b45;
+  --sky-blue: #18a4ed;
+  --brand-dark: #073b91;
+  --light-gray: #f2f7fc;
+}
+
+body {
+  background: #f2f6fa;
+  color: #263747;
+}
+main > section {
+  background-color: #f2f7fc !important;
+}
+main > section:nth-of-type(even) {
+  background-color: #eaf2f9 !important;
+}
+#hero {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(62, 155, 69, 0.10), transparent 34%),
+    linear-gradient(135deg, #f8fbff 0%, #eaf4fc 100%) !important;
+}
+#about,
+#services,
+#additional-services,
+#why-us,
+#gallery,
+#faq {
+  background-color: #f7fafd !important;
+}
+.glass,
+.card-ripple {
+  background-color: #ffffff;
+  border-color: #dce7f0;
+  box-shadow: 0 8px 26px rgba(7, 87, 200, 0.06);
+}
+.glass:hover,
+.card-ripple:hover {
+  border-color: rgba(62, 155, 69, 0.35);
+  box-shadow: 0 12px 30px rgba(7, 87, 200, 0.10);
+}
+.nav-link::after { background: var(--brand-green); }
+.focus-glow:focus {
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px rgba(62, 155, 69, 0.18);
+}
+.text-slate-400 { color: #647789 !important; }
+.text-slate-500 { color: #536779 !important; }
+.text-slate-600 { color: #465b6e !important; }
+.text-slate-700 { color: #30475b !important; }
+.text-skyBlue\\/90,
+.text-skyBlue\\/80 { color: #e2f3ff !important; }
+.bg-skyBlue { background-color: #0879d8 !important; }
+.bg-brandBlue\\/5 { background-color: rgba(7, 87, 200, 0.07) !important; }
+.border-slate-100 { border-color: #e1eaf1 !important; }
+.border-slate-200 { border-color: #d5e1eb !important; }
+::placeholder { color: #65788a; opacity: 1; }
+
+/* A confident brand-blue testimonial band replaces the unrelated navy treatment. */
+#testimonials {
+  background: linear-gradient(125deg, #073b91 0%, #0757c8 58%, #087fd7 100%) !important;
+}
+#testimonials .glass {
+  background: rgba(4, 43, 111, 0.48);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+#testimonials .text-white\\/75,
+#testimonials .text-white\\/80,
+#testimonials .text-white\\/90 {
+  color: #edf7ff !important;
+}
+#testimonials .text-skyBlue\\/90 { color: #bfe8ff !important; }
