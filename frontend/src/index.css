@@ -16,8 +16,7 @@ html {
 
 body {
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #0099cc 0%, #00cc99 100%);
-  background-attachment: fixed;
+  background: #ffffff;
   color: #334155;
 }
 
@@ -575,4 +574,277 @@ h4 {
     margin-bottom: 1rem !important;
     margin-top: 3.5rem !important;
   }
+}
+
+
+/* Accessibility and motion preferences */
+:focus-visible {
+  outline: 3px solid #0a4d9d;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* JOSHEM light, performance-first visual system */
+:root {
+  --brand-blue: #123b68;
+  --brand-green: #27834a;
+  --sky-blue: #6ec6ff;
+  --brand-dark: #0b2948;
+  --light-gray: #f7f9fb;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #fff; }
+section { background-color: #fff; }
+.yellow-green-wash,
+.yellow-green-glow,
+.soft-grid,
+.parallax-shape,
+.bubble-layer,
+.surface-ripples { display: none !important; }
+
+.glass,
+.card-ripple {
+  background: #fff;
+  border: 1px solid #e7edf2;
+  box-shadow: 0 8px 28px rgba(18, 59, 104, 0.055);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.glass:hover,
+.card-ripple:hover {
+  border-color: #d7e5dc;
+  box-shadow: 0 12px 32px rgba(18, 59, 104, 0.09);
+}
+.reveal {
+  transform: translateY(14px);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+.nav-link::after { background: var(--brand-green); }
+.pulse-cta { animation: none !important; box-shadow: none; }
+.bubble, .surface-drop-core, .surface-drop-wave { animation: none !important; }
+.comparison-before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  will-change: clip-path;
+}
+.comparison-divider,
+.comparison-handle {
+  left: var(--split);
+}
+.comparison-stage img { pointer-events: none; }
+.comparison-stage { contain: layout paint; }
+.comparison-handle { touch-action: none; cursor: ew-resize; transform: translate(-50%, -50%); }
+.comparison-handle:focus-visible { outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .comparison-handle:hover { transform: translate(-50%, -50%) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; transition: none; }
+  .glass, .card-ripple { transition: none; }
+}
+
+
+/* JOSHEM refined contrast palette: soft neutrals, deep navy, restrained green */
+:root {
+  --brand-blue: #102f50;
+  --brand-green: #286b49;
+  --sky-blue: #315b7d;
+  --brand-dark: #091f36;
+  --light-gray: #f1f4f6;
+}
+
+body {
+  background: #eef2f5;
+  color: #263747;
+}
+
+/* Avoid the stark all-white page while keeping content areas calm and readable. */
+main > section {
+  background-color: #f1f4f6 !important;
+}
+main > section:nth-of-type(even) {
+  background-color: #e9eff3 !important;
+}
+#hero {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(40, 107, 73, 0.09), transparent 34%),
+    linear-gradient(135deg, #f4f7f9 0%, #eaf0f4 100%) !important;
+}
+#about,
+#services,
+#additional-services,
+#why-us,
+#gallery,
+#faq {
+  background-color: #f7f9fa !important;
+}
+.glass,
+.card-ripple,
+.comparison-stage,
+input,
+select,
+textarea {
+  color: #263747;
+}
+.glass,
+.card-ripple {
+  background-color: #fbfcfd;
+  border-color: #d8e1e8;
+}
+.text-slate-400 { color: #647789 !important; }
+.text-slate-500 { color: #536779 !important; }
+.text-slate-600 { color: #465b6e !important; }
+.text-slate-700 { color: #30475b !important; }
+.text-skyBlue\/90,
+.text-skyBlue\/80 {
+  color: #dce8f1 !important;
+}
+.bg-skyBlue {
+  background-color: #315b7d !important;
+}
+.bg-brandBlue\/5 { background-color: rgba(16, 47, 80, 0.07) !important; }
+.border-slate-100 { border-color: #e1e7ec !important; }
+.border-slate-200 { border-color: #d4dee6 !important; }
+::placeholder { color: #65788a; opacity: 1; }
+
+
+/* Testimonials intentionally remain a dark feature band; keep its white copy on a dark surface. */
+#testimonials {
+  background: linear-gradient(135deg, #102f50 0%, #173f63 100%) !important;
+}
+#testimonials .glass {
+  background: rgba(8, 31, 54, 0.72);
+  border-color: rgba(220, 232, 241, 0.22);
+  color: #f8fbfd;
+}
+#testimonials .text-white\/75,
+#testimonials .text-white\/80,
+#testimonials .text-white\/90 {
+  color: #e4edf4 !important;
+}
+#testimonials .text-skyBlue\/90 {
+  color: #b9d1e3 !important;
+}
+
+
+/* JOSHEM logo-matched palette: vivid blue, fresh green and clean sky accents. */
+:root {
+  --brand-blue: #0757c8;
+  --brand-green: #3e9b45;
+  --sky-blue: #18a4ed;
+  --brand-dark: #073b91;
+  --light-gray: #f2f7fc;
+}
+
+body {
+  background: #f2f6fa;
+  color: #263747;
+}
+main > section {
+  background-color: #f2f7fc !important;
+}
+main > section:nth-of-type(even) {
+  background-color: #eaf2f9 !important;
+}
+#hero {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(62, 155, 69, 0.10), transparent 34%),
+    linear-gradient(135deg, #f8fbff 0%, #eaf4fc 100%) !important;
+}
+#about,
+#services,
+#additional-services,
+#why-us,
+#gallery,
+#faq {
+  background-color: #f7fafd !important;
+}
+.glass,
+.card-ripple {
+  background-color: #ffffff;
+  border-color: #dce7f0;
+  box-shadow: 0 8px 26px rgba(7, 87, 200, 0.06);
+}
+.glass:hover,
+.card-ripple:hover {
+  border-color: rgba(62, 155, 69, 0.35);
+  box-shadow: 0 12px 30px rgba(7, 87, 200, 0.10);
+}
+.nav-link::after { background: var(--brand-green); }
+.focus-glow:focus {
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px rgba(62, 155, 69, 0.18);
+}
+.text-slate-400 { color: #647789 !important; }
+.text-slate-500 { color: #536779 !important; }
+.text-slate-600 { color: #465b6e !important; }
+.text-slate-700 { color: #30475b !important; }
+.text-skyBlue\\/90,
+.text-skyBlue\\/80 { color: #e2f3ff !important; }
+.bg-skyBlue { background-color: #0879d8 !important; }
+.bg-brandBlue\\/5 { background-color: rgba(7, 87, 200, 0.07) !important; }
+.border-slate-100 { border-color: #e1eaf1 !important; }
+.border-slate-200 { border-color: #d5e1eb !important; }
+::placeholder { color: #65788a; opacity: 1; }
+
+/* A confident brand-blue testimonial band replaces the unrelated navy treatment. */
+#testimonials {
+  background: linear-gradient(125deg, #073b91 0%, #0757c8 58%, #087fd7 100%) !important;
+}
+#testimonials .glass {
+  background: rgba(4, 43, 111, 0.48);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+#testimonials .text-white\\/75,
+#testimonials .text-white\\/80,
+#testimonials .text-white\\/90 {
+  color: #edf7ff !important;
+}
+#testimonials .text-skyBlue\\/90 { color: #bfe8ff !important; }
+
+
+/* Subtle green lift on content cards, sampled from the JOSHEM logo. */
+.glass,
+.card-ripple {
+  background: linear-gradient(145deg, #ffffff 0%, #f5faf5 100%);
+  border-color: #dce9dd;
+  box-shadow: 0 8px 26px rgba(62, 155, 69, 0.055),
+              0 3px 12px rgba(7, 87, 200, 0.025);
+}
+.glass:hover,
+.card-ripple:hover {
+  background: linear-gradient(145deg, #ffffff 0%, #eff8f0 100%);
+  border-color: rgba(62, 155, 69, 0.42);
+  box-shadow: 0 12px 30px rgba(62, 155, 69, 0.09),
+              0 4px 14px rgba(7, 87, 200, 0.035);
+}
+
+
+/* Card surfaces should read as softly green, not white. */
+.glass,
+.card-ripple {
+  background: #edf6ee;
+  border-color: #d2e5d4;
+}
+.glass:hover,
+.card-ripple:hover {
+  background: #e5f2e7;
+  border-color: #a9cfad;
 }

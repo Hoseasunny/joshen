@@ -6,6 +6,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuPanelRef = useRef(null);
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -20,6 +21,12 @@ export default function Navbar() {
   useEffect(() => {
     if (!open) return undefined;
 
+    const closeOnEscape = event => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    menuPanelRef.current?.querySelector('button[aria-label="Close menu"]')?.focus();
+
     const handleOutsideClick = event => {
       if (menuPanelRef.current && !menuPanelRef.current.contains(event.target)) {
         setOpen(false);
@@ -30,6 +37,7 @@ export default function Navbar() {
     document.addEventListener('touchstart', handleOutsideClick);
 
     return () => {
+      document.removeEventListener('keydown', closeOnEscape);
       document.removeEventListener('mousedown', handleOutsideClick);
       document.removeEventListener('touchstart', handleOutsideClick);
     };
@@ -65,8 +73,11 @@ export default function Navbar() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           aria-label="Open menu"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
           className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-brandBlue shadow-sm lg:hidden"
           onClick={() => setOpen(true)}
         >
@@ -83,13 +94,18 @@ export default function Navbar() {
         />
         <aside
           ref={menuPanelRef}
-          className={`menu-panel absolute right-0 top-0 h-dvh w-[86vw] max-w-sm border-l border-slate-200 bg-[linear-gradient(180deg,rgba(255,255,255,0.98)_0%,rgba(238,249,241,0.98)_100%)] px-5 py-5 shadow-2xl backdrop-blur-2xl ${
+          id="mobile-navigation"
+          role="dialog"
+          aria-modal={open}
+          aria-hidden={!open}
+          aria-label="Mobile navigation"
+          className={`menu-panel absolute right-0 top-0 h-dvh w-[86vw] max-w-sm border-l border-slate-200 bg-white px-5 py-5 shadow-2xl backdrop-blur-2xl ${
             open ? 'open' : ''
           }`}
         >
           <div className="flex items-center justify-between border-b border-slate-200 pb-4">
             <span className="font-heading text-xl text-brandBlue">{brand.name}</span>
-            <button type="button" aria-label="Close menu" onClick={() => setOpen(false)}>
+            <button type="button" aria-label="Close menu" onClick={() => { setOpen(false); menuButtonRef.current?.focus(); }}>
               <X size={22} />
             </button>
           </div>
@@ -99,7 +115,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 className="rounded-2xl bg-white/90 px-4 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-brandGreen/10 hover:text-brandBlue"
-                onClick={() => setOpen(false)}
+                onClick={() => { setOpen(false); menuButtonRef.current?.focus(); }}
               >
                 {link.label}
               </a>
