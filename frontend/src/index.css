@@ -835,3 +835,16 @@ main > section:nth-of-type(even) {
   box-shadow: 0 12px 30px rgba(62, 155, 69, 0.09),
               0 4px 14px rgba(7, 87, 200, 0.035);
 }
+
+
+/* Card surfaces should read as softly green, not white. */
+.glass,
+.card-ripple {
+  background: #edf6ee;
+  border-color: #d2e5d4;
+}
+.glass:hover,
+.card-ripple:hover {
+  background: #e5f2e7;
+  border-color: #a9cfad;
+}
