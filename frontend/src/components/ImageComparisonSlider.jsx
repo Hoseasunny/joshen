@@ -86,7 +86,14 @@ export default function ImageComparisonSlider({ before, after, label }) {
         />
         <button
           type="button"
-          aria-label={`Drag before and after slider for ${label}`}
+          role="slider"
+          aria-label={`Before and after comparison for ${label}`}
+          aria-orientation="horizontal"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(position)}
+          aria-valuetext={`${Math.round(position)}% before, ${Math.round(100 - position)}% after`}
+          tabIndex={0}
           className="absolute top-1/2 grid h-14 w-14 -translate-y-1/2 place-items-center rounded-full border-[3px] border-white bg-brandBlue text-white shadow-xl transition-[left,transform] duration-200 ease-out"
           style={{ left: `${position}%`, transform: `translate(-50%, -50%) scale(${isDragging ? 1.05 : 1})` }}
           onKeyDown={event => {
@@ -96,6 +103,10 @@ export default function ImageComparisonSlider({ before, after, label }) {
             if (event.key === 'ArrowRight') {
               setPosition(current => Math.min(100, current + 5));
             }
+            if (event.key === 'Home') setPosition(0);
+            if (event.key === 'End') setPosition(100);
+            if (event.key === 'PageDown') setPosition(current => Math.max(0, current - 10));
+            if (event.key === 'PageUp') setPosition(current => Math.min(100, current + 10));
           }}
         >
           <span className="flex items-center gap-0.5">
