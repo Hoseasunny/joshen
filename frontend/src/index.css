@@ -16,8 +16,7 @@ html {
 
 body {
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #0099cc 0%, #00cc99 100%);
-  background-attachment: fixed;
+  background: #ffffff;
   color: #334155;
 }
 
@@ -597,4 +596,65 @@ h4 {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* JOSHEM light, performance-first visual system */
+:root {
+  --brand-blue: #123b68;
+  --brand-green: #27834a;
+  --sky-blue: #6ec6ff;
+  --brand-dark: #0b2948;
+  --light-gray: #f7f9fb;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #fff; }
+section { background-color: #fff; }
+.yellow-green-wash,
+.yellow-green-glow,
+.soft-grid,
+.parallax-shape,
+.bubble-layer,
+.surface-ripples { display: none !important; }
+
+.glass,
+.card-ripple {
+  background: #fff;
+  border: 1px solid #e7edf2;
+  box-shadow: 0 8px 28px rgba(18, 59, 104, 0.055);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.glass:hover,
+.card-ripple:hover {
+  border-color: #d7e5dc;
+  box-shadow: 0 12px 32px rgba(18, 59, 104, 0.09);
+}
+.reveal {
+  transform: translateY(14px);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+.nav-link::after { background: var(--brand-green); }
+.pulse-cta { animation: none !important; box-shadow: none; }
+.bubble, .surface-drop-core, .surface-drop-wave { animation: none !important; }
+.comparison-before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  will-change: clip-path;
+}
+.comparison-divider,
+.comparison-handle {
+  left: var(--split);
+}
+.comparison-stage img { pointer-events: none; }
+.comparison-stage { contain: layout paint; }
+.comparison-handle { touch-action: none; cursor: ew-resize; }
+.comparison-handle:focus-visible { outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .comparison-handle:hover { transform: translate(-50%, -50%) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; transition: none; }
+  .glass, .card-ripple { transition: none; }
 }
