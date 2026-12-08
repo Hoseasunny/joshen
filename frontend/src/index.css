@@ -818,3 +818,20 @@ main > section:nth-of-type(even) {
   color: #edf7ff !important;
 }
 #testimonials .text-skyBlue\\/90 { color: #bfe8ff !important; }
+
+
+/* Subtle green lift on content cards, sampled from the JOSHEM logo. */
+.glass,
+.card-ripple {
+  background: linear-gradient(145deg, #ffffff 0%, #f5faf5 100%);
+  border-color: #dce9dd;
+  box-shadow: 0 8px 26px rgba(62, 155, 69, 0.055),
+              0 3px 12px rgba(7, 87, 200, 0.025);
+}
+.glass:hover,
+.card-ripple:hover {
+  background: linear-gradient(145deg, #ffffff 0%, #eff8f0 100%);
+  border-color: rgba(62, 155, 69, 0.42);
+  box-shadow: 0 12px 30px rgba(62, 155, 69, 0.09),
+              0 4px 14px rgba(7, 87, 200, 0.035);
+}
