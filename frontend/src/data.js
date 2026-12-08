@@ -11,12 +11,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock3,
-  Facebook,
   FileSearch,
   Flower2,
   Home,
   Layers3,
-  Linkedin,
   Mail,
   MapPin,
   Menu,
@@ -32,8 +30,6 @@ import {
   Wand2,
   Wind,
   X,
-  Instagram,
-  Twitter,
   Phone,
 } from 'lucide-react';
 
