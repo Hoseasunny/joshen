@@ -46,18 +46,10 @@ function buildWhatsAppUrl({ name = '', phone = '', service = '' } = {}) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
-function BubbleField() {
-  return null;
-}
-
-function RippleDrops() {
-  return null;
-}
-
 function Hero() {
   return (
     <section id="hero" className="relative overflow-hidden bg-white pt-28 mobile-hero-section section-spacious section-tight-bottom">
-      <BubbleField count={18} />
+
       <div className="soft-grid absolute inset-0 opacity-40" />
       <div className="yellow-green-wash absolute inset-x-0 top-0 h-72 opacity-70" />
       <div className="yellow-green-glow absolute -left-20 top-16 h-96 w-96 rounded-full blur-3xl" />
@@ -92,7 +84,7 @@ function Hero() {
           <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             {stats.map(stat => (
               <div key={stat.label} className="glass rounded-2xl p-3 shadow-[0_18px_45px_rgba(10,77,157,0.08)] sm:rounded-3xl sm:p-5">
-                <RippleDrops count={4} />
+
                 <div className="flex items-center gap-3">
                   <div className="grid h-10 w-10 place-items-center rounded-2xl bg-brandBlue/10 text-brandBlue sm:h-12 sm:w-12">
                     <stat.icon size={20} className="sm:hidden" />
@@ -113,7 +105,7 @@ function Hero() {
             <div className="absolute -left-6 top-12 h-24 w-24 rounded-3xl bg-brandGreen/20 blur-sm" />
             <div className="absolute -right-6 bottom-16 h-28 w-28 rounded-full bg-yellow-400/25 blur-md" />
             <div className="glass relative overflow-hidden rounded-[2rem] p-4 shadow-[0_32px_90px_rgba(10,77,157,0.18)]">
-              <RippleDrops count={6} />
+
               <img
                 src="/icons/hero.png"
                 alt="Professional cleaning team"
@@ -166,10 +158,10 @@ function QuickQuote() {
 
   return (
     <div id="quick-quote" className="relative overflow-hidden bg-none backdrop-blur-sm mobile-compact-section section-tight-about">
-      <BubbleField count={8} small />
+
       <Reveal>
         <div className="glass overflow-hidden rounded-[2rem] px-4 py-5 shadow-[0_20px_60px_rgba(10,77,157,0.10)] sm:px-8 sm:py-8 lg:px-10 lg:py-10">
-          <RippleDrops count={6} />
+
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.35em] text-brandGreen">Request in 30 seconds</p>
@@ -252,7 +244,7 @@ function About() {
       id="about"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious section-tight-top"
     >
-      <BubbleField count={10} small />
+
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
         <div className="yellow-green-wash pointer-events-none absolute inset-x-0 my-20 h-56 rounded-[3rem] opacity-35 blur-3xl" />
         <Reveal>
@@ -361,7 +353,7 @@ function Services() {
       id="services"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
-      <BubbleField count={10} small />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="yellow-green-glow pointer-events-none absolute right-10 top-10 h-64 w-64 rounded-full opacity-30 blur-3xl" />
         <SectionHeading
@@ -375,7 +367,7 @@ function Services() {
             return (
               <Reveal key={service.title} delay={index * 0.06}>
                 <article className="card-ripple group flex flex-col h-full overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_6px_28px_rgba(0,0,0,0.06)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(10,77,157,0.10)]">
-                  <RippleDrops count={7} />
+
                   {/* Image - No padding, extends to edges */}
                   <div className="overflow-hidden bg-slate-100">
                     <img src={service.image} alt={service.title} loading="lazy" decoding="async" className="h-40 sm:h-48 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
@@ -461,7 +453,7 @@ function AdditionalServices() {
       id="additional-services"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
-      <BubbleField count={8} small />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="More Services"
@@ -472,7 +464,7 @@ function AdditionalServices() {
           {extraServices.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.06}>
               <article className="glass h-full rounded-[1.5rem] p-6 shadow-[0_18px_45px_rgba(10,77,157,0.08)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(76,175,80,0.18)]">
-                <RippleDrops count={6} />
+
                 <div className="grid h-16 w-16 place-items-center rounded-2xl bg-brandBlue/10 text-brandGreen">
                   <service.icon size={30} />
                 </div>
@@ -493,7 +485,7 @@ function ServiceBreakdown() {
       id="service-breakdown"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
-      <BubbleField count={8} small />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Details"
@@ -504,7 +496,7 @@ function ServiceBreakdown() {
           {serviceBreakdowns.map((group, index) => (
             <Reveal key={group.title} delay={index * 0.05}>
               <article className="card-ripple rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-[0_10px_35px_rgba(10,77,157,0.08)]">
-                <RippleDrops count={7} />
+
                 <h3 className="font-heading text-2xl text-brandBlue">{group.title}</h3>
                 <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-600">
                   {group.items.map(item => (
@@ -529,7 +521,7 @@ function WhyChooseUs() {
       id="why-us"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
-      <BubbleField count={8} small />
+
       <div className="yellow-green-wash absolute inset-x-0 top-0 h-40 opacity-40" />
       <div className="absolute left-0 top-16 h-64 w-64 rounded-full bg-brandGreen/10 blur-3xl parallax-shape" data-parallax="0.2" />
       <div className="absolute right-0 bottom-0 h-80 w-80 rounded-full bg-skyBlue/15 blur-3xl parallax-shape" data-parallax="0.35" />
@@ -543,7 +535,7 @@ function WhyChooseUs() {
           {chooseReasons.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08}>
               <article className="glass group h-full rounded-[1.75rem] p-6 shadow-[0_18px_45px_rgba(10,77,157,0.08)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(76,175,80,0.18)]">
-                <RippleDrops count={6} />
+
                 <div className="grid h-16 w-16 place-items-center rounded-2xl bg-brandBlue/10 text-brandGreen transition duration-300 group-">
                   <item.icon size={30} />
                 </div>
@@ -565,7 +557,7 @@ function Stats() {
       id="stats"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
-      <BubbleField count={8} small />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="yellow-green-glow pointer-events-none absolute left-1/2 top-8 h-72 w-72 -translate-x-1/2 rounded-full opacity-25 blur-3xl" />
         <SectionHeading
@@ -589,7 +581,7 @@ function Gallery() {
       id="gallery"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
-      <BubbleField count={8} small />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="yellow-green-wash pointer-events-none absolute inset-x-0 top-20 h-52 opacity-25" />
         <SectionHeading
@@ -613,7 +605,7 @@ function DomesticWorkers() {
       id="domestic"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
-      <BubbleField count={8} small />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="yellow-green-glow pointer-events-none absolute right-12 top-12 h-72 w-72 rounded-full opacity-25 blur-3xl" />
         <SectionHeading
@@ -625,7 +617,7 @@ function DomesticWorkers() {
           {domesticServices.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.08}>
               <article className="card-ripple overflow-hidden rounded-[1.75rem] bg-white shadow-[0_14px_45px_rgba(10,77,157,0.08)] transition duration-300 hover:-translate-y-0.5">
-                <RippleDrops count={6} />
+
                 <img src={service.image} alt={service.title} loading="lazy" decoding="async" className="h-56 w-full object-cover" />
                 <div className="p-6">
                   <h3 className="text-2xl font-heading text-brandBlue">{service.title}</h3>
@@ -640,7 +632,7 @@ function DomesticWorkers() {
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <article className="card-ripple rounded-[1.75rem] bg-white p-6 shadow-[0_14px_45px_rgba(10,77,157,0.08)] sm:p-8">
-              <RippleDrops count={6} />
+
               <h3 className="font-heading text-2xl text-brandBlue">Background-Checked Placement Roles</h3>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {domesticPlacement.roles.map(role => (
@@ -655,7 +647,7 @@ function DomesticWorkers() {
 
           <Reveal delay={0.1}>
             <article className="card-ripple rounded-[1.75rem] bg-white p-6 shadow-[0_14px_45px_rgba(10,77,157,0.08)] sm:p-8">
-              <RippleDrops count={5} />
+
               <h3 className="font-heading text-2xl text-brandBlue">Placement Charges</h3>
               <ul className="mt-5 space-y-4 text-sm leading-7 text-slate-600">
                 {domesticPlacement.fees.map(fee => (
@@ -676,7 +668,7 @@ function DomesticWorkers() {
 function Testimonials() {
   return (
     <section id="testimonials" className="relative overflow-hidden bg-white py-20 sm:py-24">
-      <BubbleField count={8} small />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           light
@@ -701,7 +693,7 @@ function Testimonials() {
           {[...testimonials, ...testimonials].map((item, index) => (
             <SwiperSlide key={`${item.name}-${index}`} className="!w-[340px]">
               <article className="glass h-full rounded-[1.5rem] border-white/20 bg-white/15 p-6 text-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
-                <RippleDrops count={5} />
+
                 <div className="flex items-center gap-4">
                   <img
                     src={item.image}
@@ -736,7 +728,7 @@ function FAQ() {
       id="faq"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
-      <BubbleField count={8} small />
+
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="yellow-green-wash pointer-events-none absolute inset-x-0 top-12 h-44 opacity-25" />
         <SectionHeading
@@ -749,7 +741,7 @@ function FAQ() {
             const open = openIndex === index;
             return (
               <div key={faq.question} className="card-ripple rounded-[1.5rem] border border-slate-200 bg-lightGray/80">
-                <RippleDrops count={5} />
+
                 <button
                   type="button"
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
@@ -836,7 +828,7 @@ ${form.message}
       id="contact"
       className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
-      <BubbleField count={8} small />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="yellow-green-glow pointer-events-none absolute left-10 top-10 h-72 w-72 rounded-full opacity-20 blur-3xl" />
         <SectionHeading
@@ -847,7 +839,7 @@ ${form.message}
         <div className="mt-14 grid gap-8 lg:grid-cols-[1.45fr_0.9fr]">
           <Reveal>
             <form onSubmit={submit} className="card-ripple rounded-[1.75rem] bg-white p-6 shadow-[0_18px_60px_rgba(10,77,157,0.08)] sm:p-8">
-              <RippleDrops count={7} />
+
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Name</span>
@@ -946,12 +938,12 @@ ${form.message}
 
           <Reveal delay={0.12}>
             <aside className="card-ripple rounded-[1.75rem] bg-lightGray p-6 shadow-[0_18px_60px_rgba(10,77,157,0.08)] sm:p-8">
-              <RippleDrops count={6} />
+
               <h3 className="font-heading text-2xl text-brandBlue">Contact Details</h3>
               <div className="mt-6 space-y-4">
                 {contactDetails.map(detail => (
                   <div key={detail.title} className="card-ripple rounded-2xl bg-white p-4">
-                    <RippleDrops count={4} />
+
                     <div className="flex items-start gap-4">
                       <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brandBlue/10 text-brandBlue">
                         <detail.icon size={22} />
@@ -1018,7 +1010,7 @@ function MobileBottomBar() {
 function CTA() {
   return (
     <section className="relative overflow-hidden bg-white py-20 sm:py-24 mobile-compact-section section-spacious">
-      <BubbleField count={12} small />
+
       <div className="yellow-green-wash pointer-events-none absolute inset-x-0 top-0 h-28 opacity-35" />
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <Reveal>
@@ -1051,7 +1043,7 @@ function CTA() {
 function Footer() {
   return (
     <footer className="relative overflow-hidden bg-brandDark text-white">
-      <BubbleField count={10} small />
+
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
