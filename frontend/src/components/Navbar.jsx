@@ -99,7 +99,7 @@ export default function Navbar() {
           aria-modal={open}
           aria-hidden={!open}
           aria-label="Mobile navigation"
-          className={`menu-panel absolute right-0 top-0 h-dvh w-[86vw] max-w-sm border-l border-slate-200 bg-[linear-gradient(180deg,rgba(255,255,255,0.98)_0%,rgba(238,249,241,0.98)_100%)] px-5 py-5 shadow-2xl backdrop-blur-2xl ${
+          className={`menu-panel absolute right-0 top-0 h-dvh w-[86vw] max-w-sm border-l border-slate-200 bg-white px-5 py-5 shadow-2xl backdrop-blur-2xl ${
             open ? 'open' : ''
           }`}
         >
