@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        brandBlue: '#123B68',
-        brandGreen: '#27834A',
-        skyBlue: '#8FB8C9',
-        brandDark: '#0B2948',
-        lightGray: '#F7F9FB',
+        brandBlue: '#102F50',
+        brandGreen: '#286B49',
+        skyBlue: '#315B7D',
+        brandDark: '#091F36',
+        lightGray: '#F1F4F6',
       },
       fontFamily: {
         heading: ['Poppins', 'sans-serif'],
