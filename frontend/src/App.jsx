@@ -996,7 +996,7 @@ ${form.message}
                 />
               </label>
               {feedback ? (
-                <p className={`mt-4 rounded-2xl px-4 py-3 text-sm ${feedback.startsWith('Thanks') ? 'bg-brandGreen/10 text-brandGreen' : 'bg-rose-50 text-rose-600'}`}>
+                <p role="status" aria-live="polite" className={`mt-4 rounded-2xl px-4 py-3 text-sm ${feedback.startsWith('Thanks') ? 'bg-brandGreen/10 text-brandGreen' : 'bg-rose-50 text-rose-600'}`}>
                   {feedback}
                 </p>
               ) : null}
@@ -1010,7 +1010,7 @@ ${form.message}
           </Reveal>
 
           <Reveal delay={0.12}>
-            <aside className="card-ripple mobile-hide rounded-[1.75rem] bg-lightGray p-6 shadow-[0_18px_60px_rgba(10,77,157,0.08)] sm:p-8 lg:block">
+            <aside className="card-ripple rounded-[1.75rem] bg-lightGray p-6 shadow-[0_18px_60px_rgba(10,77,157,0.08)] sm:p-8">
               <RippleDrops count={6} />
               <h3 className="font-heading text-2xl text-brandBlue">Contact Details</h3>
               <div className="mt-6 space-y-4">
