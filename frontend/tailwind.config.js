@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        brandBlue: '#0A4D9D',
-        brandGreen: '#4CAF50',
-        skyBlue: '#6EC6FF',
-        brandDark: '#062a5c',
-        lightGray: '#F8FAFC',
+        brandBlue: '#123B68',
+        brandGreen: '#27834A',
+        skyBlue: '#8FB8C9',
+        brandDark: '#0B2948',
+        lightGray: '#F7F9FB',
       },
       fontFamily: {
         heading: ['Poppins', 'sans-serif'],
         body: ['Inter', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 20px 40px rgba(10, 77, 157, 0.15)',
+        glow: '0 20px 40px rgba(18, 59, 104, 0.12)',
       },
     },
   },
