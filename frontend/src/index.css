@@ -649,7 +649,7 @@ section { background-color: #fff; }
 }
 .comparison-stage img { pointer-events: none; }
 .comparison-stage { contain: layout paint; }
-.comparison-handle { touch-action: none; cursor: ew-resize; }
+.comparison-handle { touch-action: none; cursor: ew-resize; transform: translate(-50%, -50%); }
 .comparison-handle:focus-visible { outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .comparison-handle:hover { transform: translate(-50%, -50%) scale(1.04); }
