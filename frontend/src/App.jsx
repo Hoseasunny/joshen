@@ -883,11 +883,16 @@ function Contact() {
 ${form.message}
     `.trim();
 
-    // Send to WhatsApp
+    // Open the prepared request; the visitor must still press Send in WhatsApp.
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
-    window.open(whatsappUrl, '_blank');
+    const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-    setFeedback('✓ Message sent to WhatsApp! We\'ll respond shortly.');
+    if (!whatsappWindow) {
+      setFeedback('Your browser blocked the WhatsApp window. Please allow pop-ups and try again.');
+      return;
+    }
+
+    setFeedback('Thanks — WhatsApp opened with your request. Press Send there to submit it to JOSHEM.');
     setForm({ name: '', phone: '', email: '', location: '', service: '', message: '' });
   };
 
@@ -912,42 +917,51 @@ ${form.message}
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Name</span>
                   <input
+                    autoComplete="name"
                     name="name"
                     value={form.name}
                     onChange={update}
                     className="focus-glow w-full rounded-2xl border border-slate-200 px-4 py-3"
                     placeholder="Your name"
+                    required
                   />
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Phone</span>
                   <input
+                    type="tel"
+                    autoComplete="tel"
                     name="phone"
                     value={form.phone}
                     onChange={update}
                     className="focus-glow w-full rounded-2xl border border-slate-200 px-4 py-3"
                     placeholder="+254..."
+                    required
                   />
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Email</span>
                   <input
                     type="email"
+                    autoComplete="email"
                     name="email"
                     value={form.email}
                     onChange={update}
                     className="focus-glow w-full rounded-2xl border border-slate-200 px-4 py-3"
                     placeholder="you@example.com"
+                    required
                   />
                 </label>
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Location</span>
                   <input
+                    autoComplete="address-level2"
                     name="location"
                     value={form.location}
                     onChange={update}
                     className="focus-glow w-full rounded-2xl border border-slate-200 px-4 py-3"
                     placeholder="Nairobi / Westlands"
+                    required
                   />
                 </label>
                 <label className="block">
@@ -957,6 +971,7 @@ ${form.message}
                     value={form.service}
                     onChange={update}
                     className="focus-glow w-full rounded-2xl border border-slate-200 px-4 py-3"
+                    required
                   >
                     <option value="">Select a service</option>
                     {services.map(service => (
@@ -972,6 +987,7 @@ ${form.message}
                 <span className="mb-2 block text-sm font-medium text-slate-700">Message</span>
                 <textarea
                   name="message"
+                  required
                   value={form.message}
                   onChange={update}
                   rows={5}
