@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ChevronDown,
@@ -50,79 +50,17 @@ function buildWhatsAppUrl({ name = '', phone = '', service = '' } = {}) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
-function BubbleField({ count = 16, small = false }) {
-  const bubbles = useMemo(() => {
-    return Array.from({ length: count }, (_, index) => ({
-      size: small ? 8 + (index % 5) * 6 : 12 + (index % 6) * 8,
-      left: (index * 13) % 100,
-      duration: small ? 18 + (index % 5) * 4 : 15 + (index % 7) * 2,
-      drift: ((index % 2 === 0 ? 1 : -1) * (10 + (index % 5) * 5)),
-      delay: (index % 8) * 1.2,
-    }));
-  }, [count, small]);
-
-  return (
-    <div className="bubble-layer absolute inset-0">
-      {bubbles.map((bubble, index) => (
-        <span
-          key={index}
-          className="bubble"
-          style={{
-            width: `${bubble.size}px`,
-            height: `${bubble.size}px`,
-            left: `${bubble.left}%`,
-            animationDuration: `${bubble.duration}s`,
-            animationDelay: `${bubble.delay}s`,
-            '--drift': `${bubble.drift}px`,
-          }}
-        />
-      ))}
-    </div>
-  );
+function BubbleField() {
+  return null;
 }
 
-function RippleDrops({ count = 7 }) {
-  const drops = useMemo(() => {
-    return Array.from({ length: count }, () => {
-      const delay = Math.random() * 7.2;
-
-      return {
-        left: 8 + Math.random() * 84,
-        top: 10 + Math.random() * 70,
-        size: 5 + Math.random() * 4,
-        ripple: 84 + Math.random() * 72,
-        delay,
-        duration: 6.2 + Math.random() * 1.4,
-      };
-    }).sort((a, b) => a.delay - b.delay);
-  }, [count]);
-
-  return (
-    <div aria-hidden className="surface-ripples" style={{ zIndex: 0 }}>
-      {drops.map((drop, index) => (
-        <span
-          key={index}
-          className="surface-drop"
-          style={{
-            left: `${drop.left}%`,
-            top: `${drop.top}%`,
-            '--drop-size': `${drop.size}px`,
-            '--ripple-size': `${drop.ripple}px`,
-            '--drop-delay': `${drop.delay}s`,
-            '--drop-duration': `${drop.duration}s`,
-          }}
-        >
-          <span className="surface-drop-core" />
-          <span className="surface-drop-wave" />
-        </span>
-      ))}
-    </div>
-  );
+function RippleDrops() {
+  return null;
 }
 
 function Hero() {
   return (
-    <section id="hero" className="relative overflow-hidden bg-[linear-gradient(135deg,#E6F7EA_0%,#CFEFD8_46%,#F0FBF3_100%)] pt-28 mobile-hero-section section-spacious section-tight-bottom">
+    <section id="hero" className="relative overflow-hidden bg-white pt-28 mobile-hero-section section-spacious section-tight-bottom">
       <BubbleField count={18} />
       <div className="soft-grid absolute inset-0 opacity-40" />
       <div className="yellow-green-wash absolute inset-x-0 top-0 h-72 opacity-70" />
@@ -143,7 +81,7 @@ function Hero() {
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <a
               href="#quick-quote"
-              className="pulse-cta inline-flex items-center justify-center rounded-full bg-brandBlue px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:px-8 sm:py-4 sm:text-base"
+              className="inline-flex items-center justify-center rounded-full bg-brandBlue px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:px-8 sm:py-4 sm:text-base"
             >
               Get Free Quote
             </a>
@@ -316,7 +254,7 @@ function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#EAF8ED_0%,#DDF2E2_50%,#F7FCF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious section-tight-top"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious section-tight-top"
     >
       <BubbleField count={10} small />
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
@@ -425,7 +363,7 @@ function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#EFFAF1_0%,#DFF3E5_50%,#F8FCF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
       <BubbleField count={10} small />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -440,16 +378,16 @@ function Services() {
             const details = serviceDetails[service.title];
             return (
               <Reveal key={service.title} delay={index * 0.06}>
-                <article className="card-ripple group flex flex-col h-full overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_6px_28px_rgba(0,0,0,0.06)] transition duration-300 hover:-translate-y-2 hover:shadow-glow">
+                <article className="card-ripple group flex flex-col h-full overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_6px_28px_rgba(0,0,0,0.06)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(10,77,157,0.10)]">
                   <RippleDrops count={7} />
                   {/* Image - No padding, extends to edges */}
                   <div className="overflow-hidden bg-slate-100">
-                    <img src={service.image} alt={service.title} className="h-40 sm:h-48 w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <img src={service.image} alt={service.title} loading="lazy" decoding="async" className="h-40 sm:h-48 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
                   </div>
                   
                   {/* Content - Flex grow to fill available space */}
                   <div className="flex flex-col flex-grow p-4 sm:p-5">
-                    <div className="mt-1 grid h-12 sm:h-14 w-12 sm:w-14 place-items-center rounded-2xl bg-brandBlue/10 text-brandBlue transition duration-300 group-hover:rotate-6 group-hover:bg-brandGreen/15 group-hover:text-brandGreen">
+                    <div className="mt-1 grid h-12 sm:h-14 w-12 sm:w-14 place-items-center rounded-2xl bg-brandBlue/10 text-brandBlue transition duration-300 group- group-hover:bg-brandGreen/15 group-hover:text-brandGreen">
                       <service.icon size={24} />
                     </div>
                     <h3 className="mt-3 sm:mt-4 text-lg sm:text-xl font-heading text-brandBlue">{service.title}</h3>
@@ -525,7 +463,7 @@ function AdditionalServices() {
   return (
     <section
       id="additional-services"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#EEF9F1_0%,#E0F6E6_52%,#F8FCF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
       <BubbleField count={8} small />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -537,9 +475,9 @@ function AdditionalServices() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {extraServices.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.06}>
-              <article className="glass h-full rounded-[1.5rem] p-6 shadow-[0_18px_45px_rgba(10,77,157,0.08)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_24px_55px_rgba(76,175,80,0.18)]">
+              <article className="glass h-full rounded-[1.5rem] p-6 shadow-[0_18px_45px_rgba(10,77,157,0.08)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(76,175,80,0.18)]">
                 <RippleDrops count={6} />
-                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-brandBlue/15 to-brandGreen/15 text-brandGreen">
+                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-brandBlue/10 text-brandGreen">
                   <service.icon size={30} />
                 </div>
                 <h3 className="mt-5 text-2xl font-heading text-brandBlue">{service.title}</h3>
@@ -557,7 +495,7 @@ function ServiceBreakdown() {
   return (
     <section
       id="service-breakdown"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#F7FCF8_0%,#EAF8ED_55%,#F8FCF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
       <BubbleField count={8} small />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -593,7 +531,7 @@ function WhyChooseUs() {
   return (
     <section
       id="why-us"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#EEF9F1_0%,#DFF4E4_52%,#F8FCF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
       <BubbleField count={8} small />
       <div className="yellow-green-wash absolute inset-x-0 top-0 h-40 opacity-40" />
@@ -608,9 +546,9 @@ function WhyChooseUs() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {chooseReasons.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08}>
-              <article className="glass group h-full rounded-[1.75rem] p-6 shadow-[0_18px_45px_rgba(10,77,157,0.08)] transition duration-300 hover:-translate-y-2 hover:rotate-[0.7deg] hover:shadow-[0_24px_55px_rgba(76,175,80,0.18)]">
+              <article className="glass group h-full rounded-[1.75rem] p-6 shadow-[0_18px_45px_rgba(10,77,157,0.08)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(76,175,80,0.18)]">
                 <RippleDrops count={6} />
-                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-brandBlue/15 to-brandGreen/15 text-brandGreen transition duration-300 group-hover:rotate-6">
+                <div className="grid h-16 w-16 place-items-center rounded-2xl bg-brandBlue/10 text-brandGreen transition duration-300 group-">
                   <item.icon size={30} />
                 </div>
                 <h3 className="mt-5 text-2xl font-heading text-brandBlue">{item.title}</h3>
@@ -629,7 +567,7 @@ function Stats() {
   return (
     <section
       id="stats"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#EEF9F1_0%,#DFF4E5_50%,#F6FBF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
       <BubbleField count={8} small />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -653,7 +591,7 @@ function Gallery() {
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#F0FBF3_0%,#E0F4E6_52%,#F8FCF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
       <BubbleField count={8} small />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -677,7 +615,7 @@ function DomesticWorkers() {
   return (
     <section
       id="domestic"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#EAF8ED_0%,#DDF2E2_50%,#F7FCF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
       <BubbleField count={8} small />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -690,9 +628,9 @@ function DomesticWorkers() {
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {domesticServices.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.08}>
-              <article className="card-ripple overflow-hidden rounded-[1.75rem] bg-white shadow-[0_14px_45px_rgba(10,77,157,0.08)] transition duration-300 hover:-translate-y-2">
+              <article className="card-ripple overflow-hidden rounded-[1.75rem] bg-white shadow-[0_14px_45px_rgba(10,77,157,0.08)] transition duration-300 hover:-translate-y-0.5">
                 <RippleDrops count={6} />
-                <img src={service.image} alt={service.title} className="h-56 w-full object-cover" />
+                <img src={service.image} alt={service.title} loading="lazy" decoding="async" className="h-56 w-full object-cover" />
                 <div className="p-6">
                   <h3 className="text-2xl font-heading text-brandBlue">{service.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-slate-600 mobile-hide md:block">{service.description}</p>
@@ -720,7 +658,7 @@ function DomesticWorkers() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <article className="card-ripple rounded-[1.75rem] bg-[linear-gradient(135deg,#EEF9F1_0%,#E0F6E6_52%,#F8FCF8_100%)] p-6 shadow-[0_14px_45px_rgba(10,77,157,0.08)] sm:p-8">
+            <article className="card-ripple rounded-[1.75rem] bg-white p-6 shadow-[0_14px_45px_rgba(10,77,157,0.08)] sm:p-8">
               <RippleDrops count={5} />
               <h3 className="font-heading text-2xl text-brandBlue">Placement Charges</h3>
               <ul className="mt-5 space-y-4 text-sm leading-7 text-slate-600">
@@ -741,7 +679,7 @@ function DomesticWorkers() {
 
 function Testimonials() {
   return (
-    <section id="testimonials" className="relative overflow-hidden bg-[linear-gradient(135deg,#0A4D9D_0%,#4CAF50_100%)] py-20 sm:py-24">
+    <section id="testimonials" className="relative overflow-hidden bg-white py-20 sm:py-24">
       <BubbleField count={8} small />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -800,7 +738,7 @@ function FAQ() {
   return (
     <section
       id="faq"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#EEF9F1_0%,#DFF4E5_52%,#F8FCF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
       <BubbleField count={8} small />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -900,7 +838,7 @@ ${form.message}
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#EEF9F2_0%,#DFF5E7_52%,#F8FCF8_100%)] py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
+      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
     >
       <BubbleField count={8} small />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1056,7 +994,7 @@ ${form.message}
 
 function MobileBottomBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-white/20 bg-[linear-gradient(135deg,rgba(245,252,245,0.98)_0%,rgba(224,246,230,0.98)_100%)] px-3 py-2 shadow-[0_-10px_30px_rgba(10,77,157,0.12)] backdrop-blur-xl md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-white/20 bg-white px-3 py-2 shadow-[0_-10px_30px_rgba(10,77,157,0.12)] backdrop-blur-xl md:hidden">
       <div className="mx-auto grid max-w-7xl grid-cols-3 gap-2">
         <a
           href="tel:+254797923747"
@@ -1083,7 +1021,7 @@ function MobileBottomBar() {
 
 function CTA() {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#0099cc_0%,#00cc99_100%)] py-20 sm:py-24 mobile-compact-section section-spacious">
+    <section className="relative overflow-hidden bg-white py-20 sm:py-24 mobile-compact-section section-spacious">
       <BubbleField count={12} small />
       <div className="yellow-green-wash pointer-events-none absolute inset-x-0 top-0 h-28 opacity-35" />
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
@@ -1116,7 +1054,7 @@ function CTA() {
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[linear-gradient(180deg,#062a5c_0%,#0A4D9D_100%)] text-white">
+    <footer className="relative overflow-hidden bg-white text-white">
       <BubbleField count={10} small />
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
