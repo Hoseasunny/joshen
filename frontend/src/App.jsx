@@ -8,8 +8,6 @@ import {
   Star,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, FreeMode } from 'swiper/modules';
 import 'swiper/css';
@@ -33,8 +31,6 @@ import {
   stats,
   testimonials,
 } from './data';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const WHATSAPP_NUMBER = '254717785782';
 
@@ -1136,34 +1132,6 @@ export default function App() {
 
     revealItems.forEach(item => observer.observe(item));
 
-    const parallaxItems = gsap.utils.toArray('[data-parallax]');
-    parallaxItems.forEach(item => {
-      gsap.to(item, {
-        y: () => Number(item.dataset.parallax) * -90,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: item,
-          scrub: true,
-          start: 'top bottom',
-          end: 'bottom top',
-        },
-      });
-    });
-
-    const line = document.querySelector('.timeline-line');
-    if (line) {
-      gsap.to(line, {
-        strokeDashoffset: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          end: 'bottom center',
-          scrub: true,
-        },
-      });
-    }
-
     return () => observer.disconnect();
   }, []);
 
@@ -1172,7 +1140,7 @@ export default function App() {
       ref={rootRef}
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-screen overflow-x-hidden font-body"
     >
       <Navbar />
