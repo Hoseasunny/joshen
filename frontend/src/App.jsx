@@ -885,12 +885,13 @@ ${form.message}
 
     // Open the prepared request; the visitor must still press Send in WhatsApp.
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
-    const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    const whatsappWindow = window.open(whatsappUrl, '_blank');
 
     if (!whatsappWindow) {
       setFeedback('Your browser blocked the WhatsApp window. Please allow pop-ups and try again.');
       return;
     }
+    whatsappWindow.opener = null;
 
     setFeedback('Thanks — WhatsApp opened with your request. Press Send there to submit it to JOSHEM.');
     setForm({ name: '', phone: '', email: '', location: '', service: '', message: '' });
