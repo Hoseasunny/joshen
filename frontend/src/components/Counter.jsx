@@ -5,18 +5,23 @@ export default function Counter({ icon: Icon, label, value, suffix = '+' }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const [count, setCount] = useState(0);
+  const lastCountRef = useRef(0);
 
   useEffect(() => {
     if (!inView) return;
 
-    const duration = 2500;
+    const duration = 1300;
     const start = performance.now();
     let frameId;
 
     const tick = now => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(value * eased));
+      const nextCount = Math.round(value * eased);
+      if (nextCount !== lastCountRef.current) {
+        lastCountRef.current = nextCount;
+        setCount(nextCount);
+      }
       if (progress < 1) {
         frameId = requestAnimationFrame(tick);
       }
@@ -32,7 +37,7 @@ export default function Counter({ icon: Icon, label, value, suffix = '+' }) {
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.7 }}
+      transition={{ duration: 0.4 }}
       className="glass rounded-3xl p-6 shadow-[0_18px_45px_rgba(10,77,157,0.08)]"
     >
       <div className="flex items-center gap-4">
