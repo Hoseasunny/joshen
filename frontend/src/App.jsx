@@ -1022,10 +1022,10 @@ function CTA() {
       <div className="yellow-green-wash pointer-events-none absolute inset-x-0 top-0 h-28 opacity-35" />
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <Reveal>
-          <h2 className="text-3xl font-heading text-white sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-heading text-brandBlue sm:text-4xl lg:text-5xl">
             Ready for a Cleaner Environment?
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/90">
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-600">
             Contact JOSHEM today and experience professional cleaning services tailored to your needs.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
@@ -1050,7 +1050,7 @@ function CTA() {
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-white text-white">
+    <footer className="relative overflow-hidden bg-brandDark text-white">
       <BubbleField count={10} small />
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
