@@ -722,3 +722,22 @@ textarea {
 .border-slate-100 { border-color: #e1e7ec !important; }
 .border-slate-200 { border-color: #d4dee6 !important; }
 ::placeholder { color: #65788a; opacity: 1; }
+
+
+/* Testimonials intentionally remain a dark feature band; keep its white copy on a dark surface. */
+#testimonials {
+  background: linear-gradient(135deg, #102f50 0%, #173f63 100%) !important;
+}
+#testimonials .glass {
+  background: rgba(8, 31, 54, 0.72);
+  border-color: rgba(220, 232, 241, 0.22);
+  color: #f8fbfd;
+}
+#testimonials .text-white\/75,
+#testimonials .text-white\/80,
+#testimonials .text-white\/90 {
+  color: #e4edf4 !important;
+}
+#testimonials .text-skyBlue\/90 {
+  color: #b9d1e3 !important;
+}
