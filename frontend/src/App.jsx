@@ -1024,9 +1024,9 @@ function CTA() {
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-brandDark text-white pb-20 md:pb-0">
+    <footer className="relative overflow-hidden bg-brandDark text-white">
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 lg:px-8 md:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="font-heading text-3xl">{brand.name}</div>
