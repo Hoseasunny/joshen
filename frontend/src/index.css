@@ -558,21 +558,23 @@ h4 {
 }
 
 @media (min-width: 768px) {
+  /* Keep section rhythm consistent without oversized blank bands. */
   .section-spacious {
-    padding-top: 125px !important;
-    padding-bottom: 125px !important;
+    padding-top: 5.25rem !important;
+    padding-bottom: 5.25rem !important;
   }
 
   .section-tight-top {
-    margin-top: -3.5rem !important;
+    margin-top: -2rem !important;
   }
 
   .section-tight-bottom {
-    margin-bottom: -1.5rem !important;
+    margin-bottom: -1rem !important;
   }
-  .section-tight-about{
-    margin-bottom: 1rem !important;
-    margin-top: 3.5rem !important;
+
+  .section-tight-about {
+    margin-top: 2rem !important;
+    margin-bottom: 0.5rem !important;
   }
 }
 
