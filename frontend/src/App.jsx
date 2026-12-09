@@ -68,13 +68,13 @@ function Hero() {
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
             <a
               href="#quick-quote"
-              className="hero-primary-cta inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-brandBlue px-7 py-4 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:w-auto sm:text-base"
+              className="button-primary hero-primary-cta inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-brandBlue px-7 py-4 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:w-auto sm:text-base"
             >
               Get a Free Quote <ArrowRight size={18} />
             </a>
             <a
               href={buildWhatsAppUrl({ service: 'Cleaning service' })}
-              className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full border-2 border-brandBlue/20 bg-white/70 px-7 py-4 text-sm font-bold text-brandBlue transition duration-200 hover:border-brandGreen hover:bg-brandGreen/5 sm:w-auto sm:text-base"
+              className="button-secondary inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full border-2 border-brandBlue/20 bg-white/70 px-7 py-4 text-sm font-bold text-brandBlue transition duration-200 hover:border-brandGreen hover:bg-brandGreen/5 sm:w-auto sm:text-base"
             >
               <MessageCircle size={18} /> Chat on WhatsApp
             </a>
@@ -154,7 +154,7 @@ function QuickQuote() {
             </div>
             <a
               href={buildWhatsAppUrl({ service: 'Office cleaning' })}
-              className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:px-5"
+              className="button-whatsapp inline-flex items-center justify-center rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:px-5"
             >
               WhatsApp Fastest
             </a>
@@ -203,13 +203,13 @@ function QuickQuote() {
           <div className="mt-4 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:gap-3">
             <a
               href={whatsappUrl}
-              className="inline-flex items-center justify-center rounded-full bg-brandBlue px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:px-6"
+              className="button-primary inline-flex items-center justify-center rounded-full bg-brandBlue px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:px-6"
             >
               Send on WhatsApp
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-full border-2 border-brandGreen px-5 py-3 text-sm font-semibold text-brandGreen transition hover:-translate-y-0.5 hover:bg-brandGreen hover:text-white sm:px-6"
+              className="button-secondary inline-flex items-center justify-center rounded-full border-2 border-brandGreen px-5 py-3 text-sm font-semibold text-brandGreen transition hover:-translate-y-0.5 hover:bg-brandGreen hover:text-white sm:px-6"
             >
               Full Quote Form
             </a>
