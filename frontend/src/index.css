@@ -795,10 +795,10 @@ main > section:nth-of-type(even) {
 .text-slate-500 { color: #536779 !important; }
 .text-slate-600 { color: #465b6e !important; }
 .text-slate-700 { color: #30475b !important; }
-.text-skyBlue\\/90,
-.text-skyBlue\\/80 { color: #e2f3ff !important; }
+.text-skyBlue\/90,
+.text-skyBlue\/80 { color: #e2f3ff !important; }
 .bg-skyBlue { background-color: #0879d8 !important; }
-.bg-brandBlue\\/5 { background-color: rgba(7, 87, 200, 0.07) !important; }
+.bg-brandBlue\/5 { background-color: rgba(7, 87, 200, 0.07) !important; }
 .border-slate-100 { border-color: #e1eaf1 !important; }
 .border-slate-200 { border-color: #d5e1eb !important; }
 ::placeholder { color: #65788a; opacity: 1; }
@@ -812,12 +812,12 @@ main > section:nth-of-type(even) {
   border-color: rgba(255, 255, 255, 0.24);
   color: #ffffff;
 }
-#testimonials .text-white\\/75,
-#testimonials .text-white\\/80,
-#testimonials .text-white\\/90 {
+#testimonials .text-white\/75,
+#testimonials .text-white\/80,
+#testimonials .text-white\/90 {
   color: #edf7ff !important;
 }
-#testimonials .text-skyBlue\\/90 { color: #bfe8ff !important; }
+#testimonials .text-skyBlue\/90 { color: #bfe8ff !important; }
 
 
 /* Subtle green lift on content cards, sampled from the JOSHEM logo. */
