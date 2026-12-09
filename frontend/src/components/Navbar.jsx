@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { navLinks, brand } from '../data';
 
-export default function Navbar() {
+export default function Navbar({ theme = 'light', onToggleTheme = () => {} }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuPanelRef = useRef(null);
@@ -88,6 +88,17 @@ export default function Navbar() {
           </a>
         </div>
 
+        <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={theme === 'dark'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="theme-toggle grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-brandBlue shadow-sm"
+        >
+          {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
+        </button>
         <button
           ref={menuButtonRef}
           type="button"
@@ -99,6 +110,7 @@ export default function Navbar() {
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
+        </div>
       </div>
 
       <div className={`mobile-navigation-layer fixed inset-0 z-[70] lg:hidden ${open ? 'is-open' : ''}`} aria-hidden={!open}>
