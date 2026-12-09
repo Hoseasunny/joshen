@@ -47,100 +47,80 @@ function buildWhatsAppUrl({ name = '', phone = '', service = '' } = {}) {
 
 function Hero() {
   return (
-    <section id="hero" className="relative overflow-hidden bg-white pt-28 mobile-hero-section section-spacious section-tight-bottom">
-
-      <div className="soft-grid absolute inset-0 opacity-40" />
-      <div className="yellow-green-wash absolute inset-x-0 top-0 h-72 opacity-70" />
-      <div className="yellow-green-glow absolute -left-20 top-16 h-96 w-96 rounded-full blur-3xl" />
-      <div className="absolute left-0 top-24 h-72 w-72 rounded-full bg-skyBlue/20 blur-3xl parallax-shape" data-parallax="0.18" />
-      <div className="absolute right-0 top-40 h-96 w-96 rounded-full bg-brandGreen/15 blur-3xl parallax-shape" data-parallax="0.3" />
-
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:pb-28 mobile-tight-gap">
-        <Reveal className="flex flex-col justify-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-brandGreen">Premium Cleaning Company</p>
-          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.4em] text-brandBlue/70">JOSHEM FRESHAURA</p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-heading leading-tight text-brandBlue sm:text-5xl lg:text-6xl">
-            PROFESSIONAL CLEANING SERVICES YOU CAN TRUST
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl mobile-hide md:block">
-            Transforming Homes, Offices and Commercial Spaces Through Professional Cleaning Solutions.
+    <section id="hero" className="hero-section relative overflow-hidden">
+      <div className="hero-shell mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-28 sm:px-6 sm:pb-16 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14 lg:px-8 lg:pb-20 lg:pt-32">
+        <Reveal className="hero-copy relative z-10 flex flex-col justify-center">
+          <p className="hero-eyebrow inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brandGreen sm:text-sm">
+            <span className="hero-eyebrow-dot" aria-hidden="true" />
+            Professional cleaning, done properly
           </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+          <p className="mt-4 text-xs font-bold uppercase tracking-[0.28em] text-brandBlue/65 sm:mt-5">
+            JOSHEM FRESHAURA
+          </p>
+          <h1 className="hero-headline mt-4 max-w-2xl font-heading font-extrabold tracking-[-0.055em] text-brandBlue">
+            A CLEANER SPACE.
+            <span className="hero-headline-accent block">A BETTER STANDARD.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:mt-6 sm:text-lg sm:leading-8">
+            Professional cleaning for homes, offices and commercial spaces. Reliable people, careful work and a finish you can see.
+          </p>
+
+          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
             <a
               href="#quick-quote"
-              className="inline-flex items-center justify-center rounded-full bg-brandBlue px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:px-8 sm:py-4 sm:text-base"
+              className="button-primary hero-primary-cta inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-brandBlue px-7 py-4 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:w-auto sm:text-base"
             >
-              Get Free Quote
+              Get a Free Quote <ArrowRight size={18} />
             </a>
             <a
-              href={buildWhatsAppUrl({ service: 'Office cleaning' })}
-              className="inline-flex items-center justify-center rounded-full border-2 border-brandBlue px-6 py-3 text-sm font-semibold text-brandBlue transition hover:-translate-y-0.5 hover:bg-brandBlue hover:text-white sm:px-8 sm:py-4 sm:text-base"
+              href={buildWhatsAppUrl({ service: 'Cleaning service' })}
+              className="button-secondary inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full border-2 border-brandBlue/20 bg-white/70 px-7 py-4 text-sm font-bold text-brandBlue transition duration-200 hover:border-brandGreen hover:bg-brandGreen/5 sm:w-auto sm:text-base"
             >
-              WhatsApp Us
+              <MessageCircle size={18} /> Chat on WhatsApp
             </a>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+          <div className="hero-proof mt-9 grid grid-cols-2 gap-x-5 gap-y-4 border-t border-brandBlue/15 pt-6 sm:mt-10 sm:grid-cols-4 sm:gap-4">
             {stats.map(stat => (
-              <div key={stat.label} className="glass rounded-2xl p-3 shadow-[0_18px_45px_rgba(10,77,157,0.08)] sm:rounded-3xl sm:p-5">
-
-                <div className="flex items-center gap-3">
-                  <div className="grid h-10 w-10 place-items-center rounded-2xl bg-brandBlue/10 text-brandBlue sm:h-12 sm:w-12">
-                    <stat.icon size={20} className="sm:hidden" />
-                    <stat.icon size={24} className="hidden sm:block" />
-                  </div>
-                  <div>
-                    <div className="font-heading text-xl text-brandBlue sm:text-2xl">{stat.value}+</div>
-                    <p className="text-xs text-slate-600 sm:text-sm">{stat.label}</p>
-                  </div>
-                </div>
+              <div key={stat.label} className="min-w-0">
+                <p className="font-heading text-2xl font-extrabold tracking-tight text-brandBlue sm:text-[1.7rem]">
+                  {stat.value}{stat.suffix || '+'}
+                </p>
+                <p className="mt-1 text-xs font-medium leading-5 text-slate-600 sm:text-sm">{stat.label}</p>
               </div>
             ))}
           </div>
         </Reveal>
 
-        <Reveal delay={0.15} className="relative flex items-center justify-center">
-          <div className="relative w-full max-w-[620px]">
-            <div className="absolute -left-6 top-12 h-24 w-24 rounded-3xl bg-brandGreen/20 blur-sm" />
-            <div className="absolute -right-6 bottom-16 h-28 w-28 rounded-full bg-yellow-400/25 blur-md" />
-            <div className="glass relative overflow-hidden rounded-[2rem] p-4 shadow-[0_32px_90px_rgba(10,77,157,0.18)]">
-
-              <img
-                src="/icons/hero.webp"
-                alt="Professional cleaning team"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="mobile-hero-media h-[520px] w-full rounded-[1.5rem] object-cover"
-              />
-              <div className="mobile-hide absolute bottom-6 left-6 right-6 grid gap-4 rounded-[1.5rem] bg-white/85 p-5 backdrop-blur-xl sm:grid-cols-2 md:grid">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.25em] text-brandGreen">Trusted Results</p>
-                  <p className="mt-2 text-lg font-heading text-brandBlue">Luxury care for homes and businesses.</p>
-                </div>
-                <div className="flex items-center justify-end gap-4">
-                  <div className="rounded-2xl bg-brandBlue px-4 py-3 text-white">
-                    <Phone size={18} />
-                  </div>
-                  <div className="rounded-2xl bg-brandGreen px-4 py-3 text-white">
-                    <MessageCircle size={18} />
-                  </div>
-                  <div className="rounded-2xl bg-skyBlue px-4 py-3 text-white">
-                    <Star size={18} />
-                  </div>
-                </div>
+        <Reveal delay={0.12} className="hero-visual relative">
+          <div className="hero-image-frame relative overflow-hidden rounded-[1.6rem] sm:rounded-[2rem]">
+            <img
+              src="/icons/hero.webp"
+              alt="Professional cleaning team delivering cleaning services"
+              width="1200"
+              height="1000"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="hero-image block h-full w-full object-cover"
+            />
+            <div className="hero-image-shade absolute inset-0" aria-hidden="true" />
+            <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-6 sm:left-6 sm:right-6">
+              <div className="max-w-[16rem] rounded-2xl border border-white/35 bg-white/90 px-4 py-3 shadow-lg backdrop-blur-sm sm:px-5 sm:py-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brandGreen sm:text-xs">The JOSHEM promise</p>
+                <p className="mt-1 font-heading text-sm font-bold leading-snug text-brandBlue sm:text-base">Clean spaces. Confident living.</p>
               </div>
+              <span className="hidden rounded-full bg-brandGreen px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg sm:inline-flex">
+                Homes · Offices · Commercial
+              </span>
             </div>
+          </div>
+          <div className="hero-image-caption mt-3 flex items-center justify-between gap-3 text-xs font-medium text-slate-500 sm:mt-4 sm:text-sm">
+            <span>Thoughtful cleaning. Visible results.</span>
+            <span className="font-bold uppercase tracking-[0.16em] text-brandGreen">JOSHEM FRESHAURA</span>
           </div>
         </Reveal>
       </div>
-
-      <svg className="block w-full" viewBox="0 0 1440 120" aria-hidden="true">
-        <path
-          fill="#ffffff"
-          d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32V120H0Z"
-        />
-      </svg>
     </section>
   );
 }
@@ -174,7 +154,7 @@ function QuickQuote() {
             </div>
             <a
               href={buildWhatsAppUrl({ service: 'Office cleaning' })}
-              className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:px-5"
+              className="button-whatsapp inline-flex items-center justify-center rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:px-5"
             >
               WhatsApp Fastest
             </a>
@@ -223,13 +203,13 @@ function QuickQuote() {
           <div className="mt-4 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:gap-3">
             <a
               href={whatsappUrl}
-              className="inline-flex items-center justify-center rounded-full bg-brandBlue px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:px-6"
+              className="button-primary inline-flex items-center justify-center rounded-full bg-brandBlue px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90 sm:px-6"
             >
               Send on WhatsApp
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-full border-2 border-brandGreen px-5 py-3 text-sm font-semibold text-brandGreen transition hover:-translate-y-0.5 hover:bg-brandGreen hover:text-white sm:px-6"
+              className="button-secondary inline-flex items-center justify-center rounded-full border-2 border-brandGreen px-5 py-3 text-sm font-semibold text-brandGreen transition hover:-translate-y-0.5 hover:bg-brandGreen hover:text-white sm:px-6"
             >
               Full Quote Form
             </a>
@@ -1090,6 +1070,25 @@ function Footer() {
 
 export default function App() {
   const rootRef = useRef(null);
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('joshem-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // Storage can be unavailable in private browsing; use the system preference.
+    }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem('joshem-theme', theme);
+    } catch {
+      // The selected theme still works for this session when storage is unavailable.
+    }
+  }, [theme]);
 
   useEffect(() => {
     const revealItems = document.querySelectorAll('.reveal');
@@ -1117,7 +1116,7 @@ export default function App() {
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-screen overflow-x-hidden font-body"
     >
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')} />
       <main>
         <Hero />
         <About />

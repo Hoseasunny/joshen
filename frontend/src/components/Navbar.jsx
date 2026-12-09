@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { navLinks, brand } from '../data';
 
-export default function Navbar() {
+export default function Navbar({ theme = 'light', onToggleTheme = () => {} }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuPanelRef = useRef(null);
@@ -82,12 +82,23 @@ export default function Navbar() {
         <div className="hidden lg:block">
           <a
             href="#contact"
-            className="pulse-cta inline-flex items-center rounded-full bg-brandBlue px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90"
+            className="button-primary pulse-cta inline-flex items-center rounded-full bg-brandBlue px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90"
           >
             Get Free Quote
           </a>
         </div>
 
+        <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={theme === 'dark'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="theme-toggle grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-brandBlue shadow-sm"
+        >
+          {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
+        </button>
         <button
           ref={menuButtonRef}
           type="button"
@@ -99,6 +110,7 @@ export default function Navbar() {
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
+        </div>
       </div>
 
       <div className={`mobile-navigation-layer fixed inset-0 z-[70] lg:hidden ${open ? 'is-open' : ''}`} aria-hidden={!open}>
@@ -138,7 +150,7 @@ export default function Navbar() {
           </nav>
           <a
             href="#contact"
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brandBlue px-5 py-3.5 text-sm font-semibold text-white shadow-lg"
+            className="button-primary mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brandBlue px-5 py-3.5 text-sm font-semibold text-white shadow-lg"
             onClick={closeMenu}
           >
             Get Free Quote
