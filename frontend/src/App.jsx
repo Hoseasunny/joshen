@@ -107,7 +107,7 @@ function Hero() {
             <div className="glass relative overflow-hidden rounded-[2rem] p-4 shadow-[0_32px_90px_rgba(10,77,157,0.18)]">
 
               <img
-                src="/icons/hero.png"
+                src="/icons/hero.webp"
                 alt="Professional cleaning team"
                 loading="eager"
                 fetchPriority="high"
@@ -271,7 +271,7 @@ function About() {
           <div className="relative">
             <div className="absolute -bottom-5 -right-5 h-full w-full rounded-[2rem] bg-brandGreen/20" />
             <img
-              src="/icons/about-section.png"
+              src="/icons/about-section.webp"
               alt="Cleaning team with equipment"
               loading="lazy"
               decoding="async"

@@ -61,7 +61,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
         <a href="#hero" className="inline-flex items-center gap-3 font-heading text-xl text-brandBlue sm:text-2xl overflow-hidden">
           <img
-            src="/icons/logo.png"
+            src="/icons/logo.webp"
             alt={`${brand.name} logo`}
             width="176"
             height="72"

@@ -56,49 +56,49 @@ export const services = [
     title: 'Residential Cleaning',
     description: 'Complete home cleaning services that keep your living space fresh, healthy, and inviting.',
     icon: Home,
-    image: '/icons/residential.jpg',
+    image: '/icons/residential.webp',
   },
   {
     title: 'Office Cleaning',
     description: 'Professional workplace cleaning to boost productivity and create a healthy environment.',
     icon: Building2,
-    image: '/icons/office.jpg',
+    image: '/icons/office.webp',
   },
   {
     title: 'Laundry Services',
     description: 'Expert fabric care with modern equipment for pristine, fresh-smelling results.',
     icon: Bath,
-    image: '/icons/laundry.jpg',
+    image: '/icons/laundry.webp',
   },
   {
     title: 'Sofa Cleaning',
     description: 'Deep cleaning that removes stains, allergens, and odors from your furniture.',
     icon: Brush,
-    image: '/icons/sofa.jpg',
+    image: '/icons/sofa.webp',
   },
   {
     title: 'Carpet Cleaning',
     description: 'Specialized techniques to restore the beauty and hygiene of your carpets.',
     icon: Layers3,
-    image: '/icons/carpet.jpg',
+    image: '/icons/carpet.webp',
   },
   {
     title: 'Move-In / Move-Out',
     description: 'Thorough cleaning services to prepare spaces for new occupants.',
     icon: CalendarCheck2,
-    image: '/icons/move.jpg',
+    image: '/icons/move.webp',
   },
   {
     title: 'Fumigation Services',
     description: 'Effective pest control solutions for a safe, pest-free environment.',
     icon: ShieldCheck,
-    image: '/icons/fumigation-services.png',
+    image: '/icons/fumigation-services.webp',
   },
   {
     title: 'Landscaping Design',
     description: 'Beautiful outdoor spaces designed and maintained to perfection.',
     icon: Flower2,
-    image: '/icons/outdoor.jpg',
+    image: '/icons/outdoor.webp',
   },
 ];
 
@@ -264,18 +264,18 @@ export const stats = [
 export const beforeAfterPairs = [
   {
     label: 'Office Refresh',
-    before: '/icons/office-before.png',
-    after: '/icons/office-after.png',
+    before: '/icons/office-before.webp',
+    after: '/icons/office-after.webp',
   },
   {
     label: 'Sofa Revival',
-    before: '/icons/sofa-before.png',
-    after: '/icons/sofa-after.png',
+    before: '/icons/sofa-before.webp',
+    after: '/icons/sofa-after.webp',
   },
   {
     label: 'Washroom Reset',
-    before: '/icons/washroom-before.png',
-    after: '/icons/washroom-after.png',
+    before: '/icons/washroom-before.webp',
+    after: '/icons/washroom-after.webp',
   },
 ];
 
@@ -283,17 +283,17 @@ export const domesticServices = [
   {
     title: 'Housekeeping Support',
     description: 'Reliable day-to-day domestic support matched to your household routine.',
-    image: '/icons/trained.jpg',
+    image: '/icons/trained.webp',
   },
   {
     title: 'Live-In Assistance',
     description: 'Carefully vetted live-in staff for families needing consistent home support.',
-    image: '/icons/trainedd.jpg',
+    image: '/icons/trainedd.webp',
   },
   {
     title: 'Domestic Staff Placement',
     description: 'Trusted placement services with screening, matching, and follow-up support.',
-    image: '/icons/flexible.jpg',
+    image: '/icons/flexible.webp',
   },
 ];
 
@@ -303,37 +303,37 @@ export const testimonials = [
     role: 'Office Manager',
     quote:
       'JOSHEM transformed our office. The team was professional, thorough, and left everything spotless.',
-    image: '/icons/professional.jpg',
+    image: '/icons/professional.webp',
   },
   {
     name: 'James K.',
     role: 'Homeowner',
     quote: 'Best cleaning service we have ever used. Reliable, affordable, and always on time.',
-    image: '/icons/residential.jpg',
+    image: '/icons/residential.webp',
   },
   {
     name: 'Patricia N.',
     role: 'Business Owner',
     quote: 'Their attention to detail is incredible. My carpets look brand new.',
-    image: '/icons/carpet.jpg',
+    image: '/icons/carpet.webp',
   },
   {
     name: 'David O.',
     role: 'Parent',
     quote: 'Eco-friendly products and amazing results. I feel safe having them clean my home.',
-    image: '/icons/eco-friendly.jpg',
+    image: '/icons/eco-friendly.webp',
   },
   {
     name: 'Grace W.',
     role: 'Tenant',
     quote: 'The move-out cleaning saved me thousands on my deposit. Worth every penny.',
-    image: '/icons/move.jpg',
+    image: '/icons/move.webp',
   },
   {
     name: 'Michael T.',
     role: 'Facility Manager',
     quote: 'Professional staff, modern equipment, and outstanding customer service. Highly recommend.',
-    image: '/icons/equipment.jpg',
+    image: '/icons/equipment.webp',
   },
 ];
 
