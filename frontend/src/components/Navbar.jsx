@@ -82,7 +82,7 @@ export default function Navbar() {
         <div className="hidden lg:block">
           <a
             href="#contact"
-            className="pulse-cta inline-flex items-center rounded-full bg-brandBlue px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90"
+            className="button-primary pulse-cta inline-flex items-center rounded-full bg-brandBlue px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brandBlue/90"
           >
             Get Free Quote
           </a>
@@ -138,7 +138,7 @@ export default function Navbar() {
           </nav>
           <a
             href="#contact"
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brandBlue px-5 py-3.5 text-sm font-semibold text-white shadow-lg"
+            className="button-primary mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brandBlue px-5 py-3.5 text-sm font-semibold text-white shadow-lg"
             onClick={closeMenu}
           >
             Get Free Quote
