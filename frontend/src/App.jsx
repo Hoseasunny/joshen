@@ -1070,6 +1070,25 @@ function Footer() {
 
 export default function App() {
   const rootRef = useRef(null);
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('joshem-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // Storage can be unavailable in private browsing; use the system preference.
+    }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem('joshem-theme', theme);
+    } catch {
+      // The selected theme still works for this session when storage is unavailable.
+    }
+  }, [theme]);
 
   useEffect(() => {
     const revealItems = document.querySelectorAll('.reveal');
@@ -1097,7 +1116,7 @@ export default function App() {
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-screen overflow-x-hidden font-body"
     >
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')} />
       <main>
         <Hero />
         <About />
