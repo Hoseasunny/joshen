@@ -109,6 +109,9 @@ function Hero() {
               <img
                 src="/icons/hero.png"
                 alt="Professional cleaning team"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="mobile-hero-media h-[520px] w-full rounded-[1.5rem] object-cover"
               />
               <div className="mobile-hide absolute bottom-6 left-6 right-6 grid gap-4 rounded-[1.5rem] bg-white/85 p-5 backdrop-blur-xl sm:grid-cols-2 md:grid">
@@ -270,6 +273,8 @@ function About() {
             <img
               src="/icons/about-section.png"
               alt="Cleaning team with equipment"
+              loading="lazy"
+              decoding="async"
               className="relative h-[420px] w-full rounded-[2rem] object-cover shadow-[0_25px_75px_rgba(10,77,157,0.12)] md:h-[420px] max-md:h-[280px]"
             />
           </div>
@@ -698,6 +703,8 @@ function Testimonials() {
                   <img
                     src={item.image}
                     alt={item.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-14 w-14 rounded-full border-2 border-white object-cover"
                   />
                   <div>
