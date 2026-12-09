@@ -848,3 +848,40 @@ main > section:nth-of-type(even) {
   background: #e5f2e7;
   border-color: #a9cfad;
 }
+
+
+/* Reliable touch-first mobile navigation layering and closed-state handling. */
+.mobile-navigation-layer {
+  z-index: 70;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0.3s step-end;
+}
+
+.mobile-navigation-layer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s step-start;
+}
+
+.menu-panel {
+  z-index: 71;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.3s ease, visibility 0.3s step-end;
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.menu-panel.open {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition: transform 0.3s ease, visibility 0s step-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel,
+  .mobile-navigation-layer {
+    transition-duration: 0.01ms;
+  }
+}
