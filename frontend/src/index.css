@@ -887,3 +887,59 @@ main > section:nth-of-type(even) {
     transition-duration: 0.01ms;
   }
 }
+
+
+/* Bold, conversion-focused JOSHEM landing hero */
+.hero-section {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 84% 44%, rgba(62, 155, 69, 0.10), transparent 38%),
+    linear-gradient(135deg, #f8fbfd 0%, #edf4f8 58%, #f5f8f4 100%);
+}
+.hero-shell { min-height: min(780px, calc(100svh - 4.5rem)); }
+.hero-headline {
+  font-size: clamp(2.8rem, 5.1vw, 5rem);
+  line-height: 0.99;
+  text-wrap: balance;
+}
+.hero-headline-accent { color: #3e9b45; }
+.hero-eyebrow-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 999px;
+  background: #3e9b45;
+  box-shadow: 0 0 0 5px rgba(62, 155, 69, 0.12);
+}
+.hero-primary-cta { box-shadow: 0 12px 24px rgba(7, 87, 200, 0.18); }
+.hero-image-frame {
+  min-height: 420px;
+  height: clamp(420px, 43vw, 610px);
+  background: #dce8ed;
+  box-shadow: 0 28px 70px rgba(16, 47, 80, 0.16);
+}
+.hero-image { min-height: 420px; }
+.hero-image-shade {
+  background: linear-gradient(180deg, transparent 48%, rgba(8, 31, 54, 0.24) 100%);
+  pointer-events: none;
+}
+.hero-proof > div + div { border-left: 1px solid rgba(16, 47, 80, 0.12); padding-left: 1rem; }
+@media (max-width: 1023px) {
+  .hero-shell { min-height: auto; }
+  .hero-headline { font-size: clamp(2.65rem, 7.5vw, 4.2rem); }
+  .hero-image-frame { height: clamp(300px, 66vw, 480px); min-height: 300px; }
+  .hero-image { min-height: 300px; }
+}
+@media (max-width: 639px) {
+  .hero-shell { gap: 2rem; padding-top: 6.5rem; padding-bottom: 3rem; }
+  .hero-headline { font-size: clamp(2.45rem, 11.2vw, 3.35rem); line-height: 1.02; letter-spacing: -0.06em; }
+  .hero-copy > p:nth-of-type(2) { margin-top: 0.8rem; }
+  .hero-proof { margin-top: 1.65rem; padding-top: 1.25rem; }
+  .hero-proof > div + div { border-left: 0; padding-left: 0; }
+  .hero-image-frame { height: 290px; min-height: 290px; border-radius: 1.35rem; }
+  .hero-image { min-height: 290px; }
+  .hero-image-caption span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-primary-cta { transition: none; }
+}
