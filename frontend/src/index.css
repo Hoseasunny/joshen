@@ -1251,3 +1251,132 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   html, body { transition: none !important; }
 }
+
+
+/* Contrast correction: keep every reading surface comfortably legible in both themes. */
+:root {
+  --text-primary: #102b45;
+  --text-secondary: #354b5f;
+  --text-muted: #52697d;
+}
+:root[data-theme="dark"] {
+  --page-bg: #081522;
+  --surface: #14283b;
+  --surface-soft: #1b344a;
+  --surface-raised: #203b52;
+  --text-primary: #f4f8fc;
+  --text-secondary: #d4e0ea;
+  --text-muted: #b7c8d7;
+  --border-color: #38546b;
+}
+/* Tailwind slate text utilities were designed for light surfaces; replace them
+   with theme-aware values instead of leaving dark navy text on dark surfaces. */
+:root[data-theme="dark"] .text-slate-400,
+:root[data-theme="dark"] .text-slate-500,
+:root[data-theme="dark"] .text-slate-600,
+:root[data-theme="dark"] .text-slate-700,
+:root[data-theme="dark"] .text-gray-500,
+:root[data-theme="dark"] .text-gray-600,
+:root[data-theme="dark"] .text-gray-700 {
+  color: var(--text-secondary) !important;
+}
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] h5,
+:root[data-theme="dark"] .text-brandBlue,
+:root[data-theme="dark"] .text-gray-900,
+:root[data-theme="dark"] .text-slate-900 {
+  color: var(--text-primary) !important;
+}
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] li,
+:root[data-theme="dark"] label,
+:root[data-theme="dark"] dt,
+:root[data-theme="dark"] dd,
+:root[data-theme="dark"] small,
+:root[data-theme="dark"] figcaption {
+  color: var(--text-secondary);
+}
+:root[data-theme="dark"] .text-white,
+:root[data-theme="dark"] .text-white\/90,
+:root[data-theme="dark"] .text-white\/80,
+:root[data-theme="dark"] .text-white\/75,
+:root[data-theme="dark"] .text-white\/70,
+:root[data-theme="dark"] .text-white\/60 {
+  color: #f1f6fb !important;
+}
+:root[data-theme="dark"] .text-brandGreen,
+:root[data-theme="dark"] .text-green-600,
+:root[data-theme="dark"] .text-green-700 {
+  color: #91dfa5 !important;
+}
+:root[data-theme="dark"] .text-skyBlue,
+:root[data-theme="dark"] .text-skyBlue\/80,
+:root[data-theme="dark"] .text-skyBlue\/90 {
+  color: #b9e2ff !important;
+}
+:root[data-theme="dark"] .text-rose-500,
+:root[data-theme="dark"] .text-rose-600,
+:root[data-theme="dark"] .text-red-500,
+:root[data-theme="dark"] .text-red-600 {
+  color: #ffaaaa !important;
+}
+:root[data-theme="dark"] .text-yellow-500,
+:root[data-theme="dark"] .text-yellow-600 {
+  color: #ffe08a !important;
+}
+:root[data-theme="dark"] .bg-white\/5,
+:root[data-theme="dark"] .bg-brandBlue\/5,
+:root[data-theme="dark"] .bg-brandBlue\/10,
+:root[data-theme="dark"] .bg-brandGreen\/5,
+:root[data-theme="dark"] .bg-brandGreen\/10 {
+  color: var(--text-primary);
+}
+:root[data-theme="dark"] .hero-proof,
+:root[data-theme="dark"] .hero-proof p,
+:root[data-theme="dark"] .hero-proof span {
+  color: #e5eef6 !important;
+}
+:root[data-theme="dark"] footer p,
+:root[data-theme="dark"] footer li,
+:root[data-theme="dark"] footer a:not(.button-primary) {
+  color: #d4e0ea;
+}
+:root[data-theme="dark"] footer h2,
+:root[data-theme="dark"] footer h3,
+:root[data-theme="dark"] footer h4,
+:root[data-theme="dark"] footer .font-heading {
+  color: #ffffff !important;
+}
+:root[data-theme="dark"] #testimonials p,
+:root[data-theme="dark"] #testimonials span,
+:root[data-theme="dark"] #testimonials li {
+  color: #edf5fb !important;
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  color: #f4f8fc !important;
+  caret-color: #91dfa5;
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #b5c7d7 !important;
+  opacity: 1;
+}
+:root[data-theme="dark"] .border,
+:root[data-theme="dark"] [class*="border-slate-"] {
+  border-color: var(--border-color);
+}
+/* Light mode also avoids pale secondary copy on tinted backgrounds. */
+:root:not([data-theme="dark"]) .text-slate-400 { color: #52697d !important; }
+:root:not([data-theme="dark"]) .text-slate-500 { color: #465d72 !important; }
+:root:not([data-theme="dark"]) .text-slate-600 { color: #354b5f !important; }
+:root:not([data-theme="dark"]) .text-slate-700 { color: #263e53 !important; }
+:root:not([data-theme="dark"]) ::placeholder { color: #52697d; opacity: 1; }
+:root[data-theme="dark"] :focus-visible {
+  outline: 3px solid #a5dcff;
+  outline-offset: 3px;
+}
