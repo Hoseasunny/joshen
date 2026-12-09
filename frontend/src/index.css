@@ -943,3 +943,115 @@ main > section:nth-of-type(even) {
 @media (prefers-reduced-motion: reduce) {
   .hero-primary-cta { transition: none; }
 }
+
+
+/* JOSHEM interaction system: clear hierarchy, tactile controls, restrained motion. */
+:root {
+  --motion-fast: 180ms;
+  --motion-standard: 220ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-ring: 0 0 0 3px rgba(7, 87, 200, 0.2);
+}
+
+/* Consistent control feedback without changing each component's layout. */
+a[href],
+button:not(:disabled) {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: ease;
+}
+
+a[href]:active,
+button:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+a[href]:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+}
+
+.button-primary,
+.button-secondary,
+.button-whatsapp,
+a[class*="rounded-full"],
+button[class*="rounded-full"] {
+  min-height: 48px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.button-primary {
+  box-shadow: 0 8px 18px rgba(7, 87, 200, 0.16);
+}
+.button-primary:hover:not(:disabled) {
+  box-shadow: 0 12px 24px rgba(7, 87, 200, 0.22);
+}
+.button-primary:active:not(:disabled) {
+  box-shadow: 0 4px 10px rgba(7, 87, 200, 0.14);
+}
+
+.button-secondary {
+  box-shadow: inset 0 0 0 1px rgba(16, 47, 80, 0.04);
+}
+.button-secondary:hover:not(:disabled) {
+  box-shadow: 0 7px 18px rgba(40, 107, 73, 0.10);
+}
+
+.button-whatsapp:hover {
+  box-shadow: 0 8px 18px rgba(37, 211, 102, 0.2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover,
+  .button-secondary:hover,
+  .button-whatsapp:hover,
+  a[class*="rounded-full"]:hover,
+  button[class*="rounded-full"]:hover {
+    transform: translateY(-2px);
+  }
+  .button-primary:active,
+  .button-secondary:active,
+  .button-whatsapp:active,
+  a[class*="rounded-full"]:active,
+  button[class*="rounded-full"]:active {
+    transform: translateY(0) scale(0.985);
+  }
+  .hero-image {
+    transition: transform 500ms var(--motion-ease);
+  }
+  .hero-image-frame:hover .hero-image {
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 640px) {
+  .button-primary,
+  .button-secondary,
+  .button-whatsapp {
+    min-height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[href],
+  button:not(:disabled),
+  .hero-image {
+    transition-duration: 0.01ms !important;
+  }
+  a[href]:active,
+  button:not(:disabled):active,
+  .button-primary:hover,
+  .button-secondary:hover,
+  .button-whatsapp:hover {
+    transform: none !important;
+  }
+  .hero-image-frame:hover .hero-image {
+    transform: none;
+  }
+}
