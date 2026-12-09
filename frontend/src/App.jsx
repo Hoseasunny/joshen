@@ -14,7 +14,6 @@ import 'swiper/css';
 import Navbar from './components/Navbar';
 import SectionHeading from './components/SectionHeading';
 import Reveal from './components/Reveal';
-import Counter from './components/Counter';
 import ImageComparisonSlider from './components/ImageComparisonSlider';
 import {
   beforeAfterPairs,
@@ -556,30 +555,6 @@ function WhyChooseUs() {
   );
 }
 
-function Stats() {
-  return (
-    <section
-      id="stats"
-      className="relative overflow-hidden bg-white py-20 backdrop-blur-sm sm:py-24 mobile-compact-section section-spacious"
-    >
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="yellow-green-glow pointer-events-none absolute left-1/2 top-8 h-72 w-72 -translate-x-1/2 rounded-full opacity-25 blur-3xl" />
-        <SectionHeading
-          eyebrow="Results"
-          title="Numbers That Build Trust"
-          subtitle="A quick snapshot of the results we deliver."
-        />
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {stats.map(stat => (
-            <Counter key={stat.label} icon={stat.icon} label={stat.label} value={stat.value} suffix={stat.suffix} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Gallery() {
   return (
     <section
@@ -1049,7 +1024,7 @@ function CTA() {
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-brandDark text-white">
+    <footer className="relative overflow-hidden bg-brandDark text-white pb-20 md:pb-0">
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
@@ -1143,14 +1118,13 @@ export default function App() {
       className="min-h-screen overflow-x-hidden font-body"
     >
       <Navbar />
-      <main className="pb-24 md:pb-0">
+      <main>
         <Hero />
         <About />
         <Services />
         <AdditionalServices />
         <ServiceBreakdown />
         <WhyChooseUs />
-        <Stats />
         <Gallery />
         <DomesticWorkers />
         <Testimonials />
